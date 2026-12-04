@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>DOA UNTUK BAPAK</title>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#4caf50">
@@ -20,11 +20,12 @@
             --accent: #e0c068; /* Kuning kalem/soft */
             --border: #2a2a2a; 
             --white-soft: #e0e0e0; /* Putih yang nggak nyolok mata */
+            --header-h: 56px; /* tinggi header, dipakai buat sticky tombol */
         }
 
         body { font-family: 'Segoe UI', Arial, sans-serif; background: var(--bg); margin: 0; padding: 0; color: var(--text); line-height: 1.5; font-size: 0.9rem; }
-        header { background: #000; color: var(--primary); padding: 15px; text-align: center; position: sticky; top: 0; z-index: 100; border-bottom: 2px solid var(--primary); box-shadow: 0 4px 10px rgba(0,0,0,0.5); }
-        .container { padding: 12px; max-width: 600px; margin: auto; }
+        header { background: #000; color: var(--primary); padding: calc(15px + env(safe-area-inset-top, 0px)) 15px 15px; text-align: center; position: sticky; top: 0; z-index: 100; border-bottom: 2px solid var(--primary); box-shadow: 0 4px 10px rgba(0,0,0,0.5); }
+        .container { padding: 12px; padding-left: calc(12px + env(safe-area-inset-left, 0px)); padding-right: calc(12px + env(safe-area-inset-right, 0px)); max-width: 600px; margin: auto; width: 100%; box-sizing: border-box; }
         .card { background: var(--card); padding: 15px; border-radius: 10px; margin-bottom: 15px; border: 1px solid var(--border); }
         
         h2 { border-bottom: 1px solid var(--primary); padding-bottom: 5px; color: var(--primary); font-size: 0.9rem; text-transform: uppercase; margin-top: 0; }
@@ -39,7 +40,7 @@
         .silsilah-box { background: #1a1a1a; padding: 8px; border-radius: 6px; border: 1px dashed #444; }
         .silsilah-list { line-height: 1.5; font-weight: bold; color: var(--accent); font-size: 0.8rem; }
 
-        .btn-wrapper { position: sticky; top: 65px; z-index: 90; padding: 5px 0; background: var(--bg); }
+        .btn-wrapper { position: sticky; top: calc(var(--header-h) + env(safe-area-inset-top, 0px)); z-index: 90; padding: 5px 0; background: var(--bg); }
         .btn-yasin { display: block; width: 100%; padding: 15px; background: var(--primary); color: white; text-align: center; border-radius: 10px; font-weight: bold; font-size: 0.95rem; cursor: pointer; border: none; box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3); }
         
         #yasin-content { display: none; background: #121212; padding: 10px; border-radius: 8px; border: 1px solid var(--primary); margin-top: 10px; }
@@ -64,6 +65,43 @@
         footer { text-align: center; padding: 30px 20px; color: #555; font-size: 0.75rem; }
         .highlight { color: var(--primary); font-weight: bold; }
         hr { border: 0; border-top: 1px solid #333; margin: 10px 0; }
+
+        /* ===== TABLET, LANDSCAPE & DESKTOP ===== */
+
+        /* Tablet / layar lebar: manfaatkan ruang kiri-kanan */
+        @media (min-width: 700px) {
+            body { font-size: 0.95rem; }
+            .container { max-width: 820px; padding: 18px 20px 24px; }
+        }
+
+        /* Desktop & tablet landscape lebar: silsilah jadi 3 kolom */
+        @media (min-width: 900px) {
+            .container { max-width: 1080px; }
+            .bismillah { font-size: 2.1rem; }
+            .yasin-ar { font-size: 2.4rem; }
+            .khususon-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .khususon-grid > div:not(.silsilah-box) { display: contents; }
+            .khususon-grid .silsilah-box { margin-top: 0 !important; }
+        }
+
+        /* Layar pendek (tablet/HP dimiringkan): rapatkan header & tombol */
+        @media (orientation: landscape) and (max-height: 600px) {
+            :root { --header-h: 42px; }
+            header { padding: calc(8px + env(safe-area-inset-top, 0px)) 12px 8px; }
+            .container { padding-top: 8px; }
+            .card { padding: 12px; margin-bottom: 10px; }
+            .bismillah { font-size: 1.5rem; margin: 8px 0; }
+            .yasin-ar { font-size: 1.7rem; }
+            .yasin-item { padding: 10px 0; }
+            .btn-yasin { padding: 10px; }
+            .sunda { padding: 10px; }
+        }
+
+        /* HP sempit tetap nyaman */
+        @media (max-width: 380px) {
+            .khususon-grid { grid-template-columns: 1fr; }
+            .container { padding: 10px; }
+        }
     </style>
 </head>
 <body>
